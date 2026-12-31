@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login code</title></head>
+<body style="font-family:sans-serif;max-width:600px;margin:40px auto;padding:0 16px">
+<h1>Your login code</h1><p id="msg">Copy this code and paste it back in chat.</p>
+<textarea id="code" readonly style="width:100%;height:120px;font-size:18px"></textarea>
+<p><button id="copy" style="font-size:20px;padding:10px 20px">Copy</button></p>
+<script>
+var p=new URLSearchParams(location.search),c=p.get('code'),e=p.get('error');
+var t=document.getElementById('code');
+if(e){document.getElementById('msg').textContent='Error: '+e+' '+(p.get('error_description')||'');}
+t.value=c||'';
+document.getElementById('copy').onclick=function(){t.select();navigator.clipboard?navigator.clipboard.writeText(t.value):document.execCommand('copy');};
+</script></body></html>
